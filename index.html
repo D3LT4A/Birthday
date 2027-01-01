@@ -6,19 +6,20 @@
   <title>2027 • Для Даши</title>
   <!-- Load Tailwind CSS for responsive utility layout -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter font for clean modern typography -->
+  <!-- Load Inter & Cormorant Garamond fonts for romantic editorial feel -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* Base styling & atmospheric dark background */
+    /* Romantic midnight rose & candlelight palette */
     :root {
-      --bg-deep: #07090e;
-      --bg-mid: #0d121d;
-      --glass-bg: rgba(18, 24, 38, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.10);
-      --accent-blue: rgba(147, 197, 253, 0.85);
-      --accent-gold: rgba(251, 219, 152, 0.85);
+      --bg-deep: #110912;
+      --bg-mid: #1d0f1e;
+      --glass-bg: rgba(34, 18, 36, 0.56);
+      --glass-border: rgba(255, 214, 229, 0.14);
+      --accent-rose: rgba(244, 168, 198, 0.88);
+      --accent-gold: rgba(252, 214, 168, 0.90);
+      --accent-wine: rgba(190, 95, 140, 0.22);
     }
 
     * {
@@ -31,11 +32,16 @@
       min-height: 100vh;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.10), transparent 42%),
-        radial-gradient(circle at 80% 85%, rgba(251, 191, 36, 0.07), transparent 45%),
-        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #080b12 100%);
-      color: #eef2f7;
+        radial-gradient(circle at 18% 18%, rgba(236, 122, 168, 0.18), transparent 44%),
+        radial-gradient(circle at 84% 82%, rgba(251, 191, 130, 0.13), transparent 48%),
+        radial-gradient(circle at 50% 45%, rgba(139, 58, 118, 0.14), transparent 60%),
+        linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #0c0710 100%);
+      color: #fdf2f6;
       overflow-x: hidden;
+    }
+
+    .font-romantic {
+      font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
     /* Fullscreen starfield & celebration canvas */
@@ -48,43 +54,45 @@
       z-index: 0;
     }
 
-    /* Glassmorphic main container */
+    /* Glassmorphic main container with warm rim light */
     .glass-card {
       background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border: 1px solid var(--glass-border);
       box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        0 28px 72px rgba(6, 2, 10, 0.68),
+        0 0 60px rgba(236, 122, 168, 0.08),
+        inset 0 1px 0 rgba(255, 232, 240, 0.14);
     }
 
-    /* Subtle glowing pill badge */
+    /* Soft glowing pill badge */
     .badge-glow {
-      background: rgba(147, 197, 253, 0.08);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      box-shadow: 0 0 24px rgba(147, 197, 253, 0.08);
+      background: linear-gradient(135deg, rgba(244, 168, 198, 0.14), rgba(252, 214, 168, 0.10));
+      border: 1px solid rgba(252, 206, 224, 0.28);
+      box-shadow: 0 0 28px rgba(244, 168, 198, 0.14);
     }
 
-    /* Primary glowing button */
+    /* Primary glowing romantic button */
     .btn-primary {
-      background: linear-gradient(135deg, rgba(147, 197, 253, 0.18), rgba(251, 219, 152, 0.14));
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, rgba(236, 134, 176, 0.28), rgba(251, 198, 152, 0.22));
+      border: 1px solid rgba(255, 219, 232, 0.30);
       box-shadow:
-        0 8px 30px rgba(147, 197, 253, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-                  box-shadow 0.25s ease,
-                  border-color 0.25s ease,
-                  background 0.25s ease;
+        0 10px 34px rgba(224, 112, 162, 0.20),
+        inset 0 1px 0 rgba(255, 242, 247, 0.26);
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease,
+                  background 0.28s ease;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      border-color: rgba(147, 197, 253, 0.45);
+      border-color: rgba(255, 223, 235, 0.56);
+      background: linear-gradient(135deg, rgba(242, 150, 188, 0.36), rgba(253, 211, 168, 0.28));
       box-shadow:
-        0 12px 36px rgba(147, 197, 253, 0.22),
-        0 0 24px rgba(251, 219, 152, 0.10);
+        0 14px 40px rgba(236, 122, 168, 0.30),
+        0 0 28px rgba(252, 214, 168, 0.18);
     }
 
     .btn-primary:active {
@@ -93,20 +101,20 @@
 
     /* Secondary subtle button */
     .btn-subtle {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 228, 238, 0.05);
+      border: 1px solid rgba(255, 214, 229, 0.16);
       transition: all 0.25s ease;
     }
 
     .btn-subtle:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.20);
+      background: rgba(255, 228, 238, 0.11);
+      border-color: rgba(255, 214, 229, 0.30);
     }
 
     /* Interactive choice cards */
     .choice-card {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 235, 242, 0.04);
+      border: 1px solid rgba(255, 214, 229, 0.13);
       transition:
         transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
         border-color 0.28s ease,
@@ -120,17 +128,17 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(147, 197, 253, 0.16), transparent 70%);
+      background: radial-gradient(circle at center, rgba(244, 168, 198, 0.22), transparent 72%);
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.32s ease;
       pointer-events: none;
     }
 
     .choice-card:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.065);
-      border-color: rgba(147, 197, 253, 0.35);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      background: rgba(255, 224, 236, 0.085);
+      border-color: rgba(244, 168, 198, 0.44);
+      box-shadow: 0 14px 32px rgba(20, 6, 22, 0.36);
     }
 
     .choice-card:hover::before {
@@ -138,17 +146,17 @@
     }
 
     .choice-card.selected {
-      background: rgba(147, 197, 253, 0.13);
-      border-color: rgba(147, 197, 253, 0.65);
+      background: linear-gradient(135deg, rgba(236, 134, 176, 0.20), rgba(251, 198, 152, 0.14));
+      border-color: rgba(252, 206, 224, 0.72);
       box-shadow:
-        0 0 28px rgba(147, 197, 253, 0.22),
-        0 0 12px rgba(251, 219, 152, 0.12);
+        0 0 30px rgba(236, 122, 168, 0.28),
+        0 0 14px rgba(252, 214, 168, 0.16);
       transform: scale(0.99);
     }
 
     /* Pulse ring effect on selection */
     @keyframes softPulse {
-      0% { transform: scale(0.85); opacity: 0.55; }
+      0% { transform: scale(0.86); opacity: 0.65; }
       100% { transform: scale(1.18); opacity: 0; }
     }
 
@@ -156,8 +164,8 @@
       position: absolute;
       inset: -2px;
       border-radius: 1rem;
-      border: 1px solid rgba(251, 219, 152, 0.55);
-      animation: softPulse 0.55s ease-out forwards;
+      border: 1px solid rgba(252, 214, 168, 0.68);
+      animation: softPulse 0.6s ease-out forwards;
       pointer-events: none;
     }
 
@@ -168,8 +176,8 @@
       pointer-events: none;
       position: absolute;
       inset: 0;
-      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .stage.active {
@@ -184,24 +192,31 @@
       width: 6px;
       height: 6px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 222, 234, 0.22);
       transition: all 0.35s ease;
     }
 
     .step-dot.active {
-      width: 22px;
-      background: linear-gradient(90deg, #93c5fd, #fbdba7);
-      box-shadow: 0 0 10px rgba(147, 197, 253, 0.45);
+      width: 24px;
+      background: linear-gradient(90deg, #f4a8c6, #fcd6a8);
+      box-shadow: 0 0 12px rgba(244, 168, 198, 0.55);
     }
 
     .step-dot.done {
-      background: rgba(147, 197, 253, 0.65);
+      background: rgba(244, 168, 198, 0.72);
     }
 
     /* Summary item styling */
     .summary-chip {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, rgba(255, 228, 238, 0.055), rgba(252, 214, 168, 0.03));
+      border: 1px solid rgba(255, 214, 229, 0.14);
+    }
+
+    /* Letter box with warm candlelight border */
+    .letter-card {
+      background: linear-gradient(160deg, rgba(255, 228, 238, 0.065), rgba(252, 214, 168, 0.035));
+      border: 1px solid rgba(252, 206, 224, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 246, 0.10);
     }
   </style>
 </head>
@@ -209,34 +224,35 @@
   <!-- Background animated starfield / subtle celebration canvas -->
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
-  <!-- Background music (place snowman.mp3 next to index.html in repo root) -->
+  <!-- Background music (keep exact filename matching your repo) -->
   <audio id="bgMusic" src="Sia - Snowman .mp3" loop preload="auto"></audio>
 
   <!-- Main responsive centered wrapper -->
   <main class="relative z-10 w-full max-w-md mx-auto">
     <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-      <!-- Subtle top ambient light streak -->
-      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-32 rounded-full bg-blue-300/10 blur-3xl"></div>
+      <!-- Subtle top ambient rose & candlelight streaks -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-36 rounded-full bg-rose-300/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 right-4 w-52 h-32 rounded-full bg-amber-200/10 blur-3xl"></div>
 
       <!-- Stage Wrapper -->
       <div class="relative min-h-[340px] flex flex-col justify-center">
 
         <!-- STAGE 1: Opening Screen -->
         <section id="stage-intro" class="stage active text-center flex flex-col items-center justify-center py-4">
-          <div class="badge-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs tracking-[0.18em] text-blue-200/90 uppercase mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-200/90 animate-pulse"></span>
+          <div class="badge-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs tracking-[0.18em] text-rose-100/95 uppercase mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
             00:00 • 2027
           </div>
 
-          <h1 class="text-2xl sm:text-3xl font-medium tracking-tight text-white mb-3 leading-snug">
+          <h1 class="font-romantic text-3xl sm:text-4xl font-medium tracking-wide text-rose-50 mb-3 leading-snug">
             Маленький квест на 2027
           </h1>
 
-          <p class="text-sm sm:text-[15px] text-slate-300/80 leading-relaxed max-w-[260px] mb-8 font-light">
+          <p class="text-sm sm:text-[15px] text-rose-100/80 leading-relaxed max-w-[270px] mb-8 font-light">
             Всего три шага — без правил и без спешки.
           </p>
 
-          <button id="startBtn" type="button" class="btn-primary rounded-2xl px-8 py-3.5 text-sm sm:text-[15px] font-medium text-white tracking-wide cursor-pointer w-full sm:w-auto">
+          <button id="startBtn" type="button" class="btn-primary rounded-2xl px-8 py-3.5 text-sm sm:text-[15px] font-medium text-rose-50 tracking-wide cursor-pointer w-full sm:w-auto">
             Начать
           </button>
         </section>
@@ -245,7 +261,7 @@
         <section id="stage-game" class="stage flex flex-col justify-between py-1">
           <!-- Step header & progress dots -->
           <div class="flex items-center justify-between mb-6">
-            <span id="stepCounter" class="text-xs tracking-[0.16em] uppercase text-slate-400">
+            <span id="stepCounter" class="text-xs tracking-[0.16em] uppercase text-rose-200/70">
               Шаг 1 / 3
             </span>
             <div class="flex items-center gap-2" aria-label="Прогресс">
@@ -257,7 +273,7 @@
 
           <!-- Dynamic Question & Options -->
           <div id="questionWrap" class="transition-all duration-300">
-            <h2 id="questionTitle" class="text-xl sm:text-[22px] font-medium text-white leading-snug mb-6">
+            <h2 id="questionTitle" class="font-romantic text-2xl sm:text-[28px] font-medium text-rose-50 leading-snug mb-6">
               Выбери атмосферу для 2027
             </h2>
 
@@ -267,18 +283,18 @@
           </div>
 
           <!-- Subtle bottom hint -->
-          <p class="text-[11px] text-slate-500 text-center mt-6 tracking-wide">
-            Просто выбери то, что ближе
+          <p class="text-[11px] text-rose-200/55 text-center mt-6 tracking-wide italic font-romantic text-sm">
+            Просто выбери то, что ближе сердцу
           </p>
         </section>
 
         <!-- STAGE 3: Final Reveal -->
         <section id="stage-final" class="stage flex flex-col justify-center py-2">
           <div class="text-center mb-5">
-            <div class="badge-glow inline-flex items-center px-3 py-1 rounded-full text-[11px] tracking-[0.18em] text-amber-200/90 uppercase mb-3">
+            <div class="badge-glow inline-flex items-center px-3 py-1 rounded-full text-[11px] tracking-[0.18em] text-amber-200/95 uppercase mb-3">
               Готово
             </div>
-            <h2 class="text-xl sm:text-2xl font-medium text-white">
+            <h2 class="font-romantic text-2xl sm:text-3xl font-medium text-rose-50">
               Твой 2027-й
             </h2>
           </div>
@@ -289,21 +305,21 @@
           </div>
 
           <!-- Romantic New Year Message -->
-          <div class="rounded-2xl p-4 sm:p-5 bg-white/[0.03] border border-white/[0.09] mb-6 relative">
-            <p class="text-[14px] sm:text-[15px] text-slate-100/95 leading-relaxed font-light">
+          <div class="letter-card rounded-2xl p-4 sm:p-5 mb-6 relative">
+            <p class="font-romantic text-[18px] sm:text-[20px] text-rose-50/95 leading-relaxed">
               С Новым годом, Даша. Мне не нужно громких слов и длинных обещаний — просто приятно, что ты есть в моём 2027-м. Без давления, просто рядом и с теплом.
             </p>
-            <div class="mt-3 text-right text-sm text-blue-200/80 font-normal">
+            <div class="mt-3 text-right text-sm italic text-amber-200/85 font-romantic text-base">
               — Омар
             </div>
           </div>
 
           <!-- Replay button -->
           <div class="flex flex-col items-center gap-4">
-            <button id="restartBtn" type="button" class="btn-subtle rounded-xl px-6 py-2.5 text-xs sm:text-sm text-slate-200 cursor-pointer w-full sm:w-auto">
+            <button id="restartBtn" type="button" class="btn-subtle rounded-xl px-6 py-2.5 text-xs sm:text-sm text-rose-100 cursor-pointer w-full sm:w-auto">
               Пройти ещё раз
             </button>
-            <footer class="text-[11px] tracking-[0.2em] text-slate-500">
+            <footer class="text-[11px] tracking-[0.2em] text-rose-200/55">
               01.01.2027
             </footer>
           </div>
@@ -417,8 +433,8 @@
           btn.type = 'button';
           btn.className = 'choice-card w-full rounded-2xl px-4 py-4 text-left flex items-center gap-3.5 cursor-pointer';
           btn.innerHTML = `
-            <span class="text-lg opacity-90 select-none" aria-hidden="true">${opt.icon}</span>
-            <span class="text-[14px] sm:text-[15px] text-slate-100 font-normal leading-snug">${opt.text}</span>
+            <span class="text-lg opacity-95 select-none" aria-hidden="true">${opt.icon}</span>
+            <span class="text-[14px] sm:text-[15px] text-rose-50 font-normal leading-snug">${opt.text}</span>
           `;
 
           btn.addEventListener('click', (e) => handleChoice(btn, opt.text, step.label, e));
@@ -457,7 +473,7 @@
         const rect = btn.getBoundingClientRect();
         const cx = event.clientX || (rect.left + rect.width / 2);
         const cy = event.clientY || (rect.top + rect.height / 2);
-        spawnSparkles(cx, cy, 14, false);
+        spawnSparkles(cx, cy, 16, false);
 
         selections[currentStep] = { label, value: chosenText };
 
@@ -479,9 +495,9 @@
             showStage(stageFinal);
             const centerX = window.innerWidth / 2;
             const centerY = window.innerHeight / 2;
-            spawnSparkles(centerX, centerY, 48, true);
-            setTimeout(() => spawnSparkles(centerX - 70, centerY - 40, 22, true), 260);
-            setTimeout(() => spawnSparkles(centerX + 70, centerY - 30, 22, true), 480);
+            spawnSparkles(centerX, centerY, 52, true);
+            setTimeout(() => spawnSparkles(centerX - 70, centerY - 40, 24, true), 260);
+            setTimeout(() => spawnSparkles(centerX + 70, centerY - 30, 24, true), 480);
             isTransitioning = false;
           }
         }, 420);
@@ -494,8 +510,8 @@
           const row = document.createElement('div');
           row.className = 'summary-chip rounded-xl px-4 py-2.5 flex items-center justify-between gap-3';
           row.innerHTML = `
-            <span class="text-[11px] uppercase tracking-[0.12em] text-slate-400 shrink-0">${item.label}</span>
-            <span class="text-[13px] sm:text-sm text-slate-100 text-right font-normal">${item.value}</span>
+            <span class="text-[11px] uppercase tracking-[0.12em] text-rose-200/70 shrink-0">${item.label}</span>
+            <span class="text-[13px] sm:text-sm text-rose-50 text-right font-normal">${item.value}</span>
           `;
           summaryList.appendChild(row);
         });
@@ -543,17 +559,17 @@
       }
 
       function initStars() {
-        const count = Math.min(75, Math.max(35, Math.floor((width * height) / 14000)));
+        const count = Math.min(80, Math.max(38, Math.floor((width * height) / 13500)));
         stars = Array.from({ length: count }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 1.4 + 0.4,
-          alpha: Math.random() * 0.55 + 0.15,
+          r: Math.random() * 1.5 + 0.45,
+          alpha: Math.random() * 0.58 + 0.16,
           speedY: Math.random() * 0.18 + 0.05,
-          driftX: (Math.random() - 0.5) * 0.12,
+          driftX: (Math.random() - 0.5) * 0.14,
           twinkle: Math.random() * Math.PI * 2,
           twinkleSpeed: Math.random() * 0.015 + 0.005,
-          isGold: Math.random() > 0.72
+          isGold: Math.random() > 0.55
         }));
       }
 
@@ -568,10 +584,10 @@
             y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - (wide ? 0.6 : 0.2),
-            r: Math.random() * 2.2 + 0.8,
+            r: Math.random() * 2.3 + 0.85,
             life: 1,
             decay: Math.random() * 0.016 + 0.010,
-            color: Math.random() > 0.45 ? '251, 219, 152' : '147, 197, 253'
+            color: Math.random() > 0.45 ? '252, 214, 168' : '244, 168, 198'
           });
         }
       }
@@ -596,8 +612,8 @@
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fillStyle = s.isGold
-            ? `rgba(251, 219, 152, ${currentAlpha})`
-            : `rgba(186, 218, 255, ${currentAlpha})`;
+            ? `rgba(252, 214, 168, ${currentAlpha})`
+            : `rgba(244, 168, 198, ${currentAlpha})`;
           ctx.fill();
         }
 
@@ -616,7 +632,7 @@
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${p.color}, ${p.life * 0.85})`;
+          ctx.fillStyle = `rgba(${p.color}, ${p.life * 0.88})`;
           ctx.fill();
         }
 
